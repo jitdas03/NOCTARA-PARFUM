@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | NOCTARA PARFUM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="index.html" class="brand-logo">NOCTARA PARFUM</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#collection">Collection</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li class="cart-icon" id="cart-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div style="height: 100px;"></div> <!-- Spacer -->
+
+    <section class="section fade-in-section">
+        <h1 class="section-title">Private Fragrance Consultation</h1>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem; color: #ccc;">Allow our master perfumers to guide you in discovering a signature scent that perfectly embodies your essence. Submit your preferences below for a bespoke consultation.</p>
+        
+        <div class="form-container">
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="style">Preferred Fragrance Style</label>
+                    <select id="style" name="style" required>
+                        <option value="">Select a style...</option>
+                        <option value="woody">Woody & Amber</option>
+                        <option value="floral">Rich Floral</option>
+                        <option value="fresh">Fresh & Citrus</option>
+                        <option value="oriental">Spicy Oriental</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Submit Request</button>
+            </form>
+            <div id="contact-success" style="display: none; text-align: center; margin-top: 2rem; color: var(--champagne-gold); font-family: var(--font-heading);"></div>
+        </div>
+    </section>
+
+    <!-- Cart Drawer (Global) -->
+    <div class="cart-drawer" id="cart-drawer">
+        <!-- Cart logic identical to index -->
+        <div class="cart-header">
+            <h2>Your Selection</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <a href="checkout.html" class="btn-primary" style="width: 100%; text-align: center; border-color: var(--ivory-white); color: var(--ivory-white);">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                style: document.getElementById('style').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                const response = await fetch('/contact-submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                const result = await response.json();
+                
+                document.getElementById('contact-form').style.display = 'none';
+                const successMsg = document.getElementById('contact-success');
+                successMsg.style.display = 'block';
+                successMsg.innerText = result.message;
+            } catch (error) {
+                console.error('Error submitting contact form:', error);
+            }
+        });
+    </script>
+    <script src="splash-cursor.js"></script>
+</body>
+</html>

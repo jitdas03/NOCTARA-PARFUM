@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | NOCTARA PARFUM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header style="background: rgba(10, 10, 10, 0.85); border-bottom: 1px solid var(--glass-border);">
+        <a href="index.html" class="brand-logo">NOCTARA PARFUM</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Return to Collection</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div style="height: 100px;"></div> <!-- Spacer -->
+
+    <section class="section">
+        <h1 class="section-title">Final Selection</h1>
+        
+        <div class="form-container" id="checkout-container">
+            <div id="checkout-items" style="margin-bottom: 2rem;">
+                <!-- Cart items will be rendered here -->
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-bottom: 2rem; display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 1.5rem; color: var(--champagne-gold);">
+                <span>Grand Total</span>
+                <span id="checkout-total">₹0</span>
+            </div>
+            <button id="btn-pay" class="btn-primary" style="width: 100%;">Confirm & Pay</button>
+        </div>
+
+        <div id="payment-success" style="display: none; text-align: center; margin-top: 4rem;">
+            <h2 style="font-family: var(--font-heading); color: var(--champagne-gold); font-size: 2.5rem; margin-bottom: 1rem;">Payment Successful</h2>
+            <p style="font-size: 1.2rem; color: #ccc; letter-spacing: 2px;">Your Signature Fragrance Awaits.</p>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let cart = JSON.parse(localStorage.getItem('noctara_cart')) || [];
+            
+            // Fix broken cart from previous bugs to prevent payment failure
+            if (cart.length > 0 && cart.some(item => !item.name || isNaN(item.price))) {
+                cart = [];
+                localStorage.removeItem('noctara_cart');
+            }
+
+            const checkoutItems = document.getElementById('checkout-items');
+            const checkoutTotal = document.getElementById('checkout-total');
+            const btnPay = document.getElementById('btn-pay');
+            
+            if (cart.length === 0) {
+                checkoutItems.innerHTML = '<p style="text-align: center; color: #ccc;">Your selection is empty. <a href="index.html#collection" style="color: var(--champagne-gold);">Explore our collection</a>.</p>';
+                btnPay.style.display = 'none';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                checkoutItems.innerHTML += `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem;">
+                        <div>
+                            <div style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--ivory-white);">${item.name}</div>
+                            <div style="color: #888; font-size: 0.9rem;">Qty: ${item.quantity}</div>
+                        </div>
+                        <div style="font-family: var(--font-heading); color: var(--champagne-gold);">₹${itemTotal}</div>
+                    </div>
+                `;
+            });
+            checkoutTotal.textContent = `₹${total}`;
+
+            btnPay.addEventListener('click', async () => {
+                btnPay.textContent = 'Processing...';
+                btnPay.disabled = true;
+
+                try {
+                    const response = await fetch('/process-payment', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ items: cart, total: total })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.status === "Payment Successful") {
+                        document.getElementById('checkout-container').style.display = 'none';
+                        document.getElementById('payment-success').style.display = 'block';
+                        localStorage.removeItem('noctara_cart'); // Clear cart
+                    }
+                } catch (error) {
+                    console.error('Payment failed', error);
+                    btnPay.textContent = 'Confirm & Pay';
+                    btnPay.disabled = false;
+                    alert('Payment processing failed. Please try again.');
+                }
+            });
+        });
+    </script>
+    <script src="splash-cursor.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | NOCTARA PARFUM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="index.html" class="brand-logo">NOCTARA PARFUM</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#collection">Collection</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="cart-icon" id="cart-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div style="height: 100px;"></div> <!-- Spacer -->
+
+    <section class="section">
+        <h1 class="section-title fade-in-section">The House of Noctara</h1>
+        
+        <div class="editorial-grid fade-in-section">
+            <div class="editorial-content">
+                <h3>Our Origins</h3>
+                <p>Born from the midnight gardens of Grasse, Noctara Parfum represents the pinnacle of olfactory artistry. We believe that fragrance is not merely an accessory, but a wearable memory—a silent, yet powerful expression of identity.</p>
+                <p>Founded by master artisans with a dedication to preserving ancient perfumery techniques, our house blends tradition with modern sophistication.</p>
+            </div>
+            <div class="editorial-image">
+                <img src="assets/images/origins_garden.png" alt="Noctara Origins">
+            </div>
+        </div>
+
+        <div class="editorial-grid fade-in-section">
+            <div class="editorial-content">
+                <h3>Rare Ingredients</h3>
+                <p>Our commitment to excellence dictates that we source only the most exquisite and rare botanical essences from around the world. From the deep, resonant notes of Cambodian Oud to the delicate, hand-picked petals of Bulgarian Rose.</p>
+                <p>Each ingredient is meticulously selected to ensure unparalleled depth, longevity, and sillage in every drop of Noctara Parfum.</p>
+            </div>
+            <div class="editorial-image">
+                <img src="assets/images/rare_ingredients.png" alt="Rare Ingredients">
+            </div>
+        </div>
+
+        <div class="editorial-grid fade-in-section">
+            <div class="editorial-content">
+                <h3>Craftsmanship</h3>
+                <p>Housed in our signature Midnight Black glass and adorned with Champagne Gold accents, each Noctara flacon is a masterpiece of design. The heavy weight of the glass and the satisfying click of the cap reflect the uncompromising quality of the elixir within.</p>
+            </div>
+            <div class="editorial-image">
+                <img src="assets/images/glass_craftsmanship.png" alt="Craftsmanship">
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Drawer (Global) -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Selection</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <a href="checkout.html" class="btn-primary" style="width: 100%; text-align: center; border-color: var(--ivory-white); color: var(--ivory-white);">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+    <script src="splash-cursor.js"></script>
+</body>
+</html>
